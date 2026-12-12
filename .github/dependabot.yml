@@ -1,0 +1,32 @@
+# Dependabot config: weekly version updates grouped (minor+patch) to keep PR noise low.
+# Majors arrive as separate PRs. Security updates are controlled in repo Settings > Code security.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/front"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Bogota"
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "pip"
+    directories:
+      - "/back"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Bogota"
+    open-pull-requests-limit: 5
+    groups:
+      pip-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
